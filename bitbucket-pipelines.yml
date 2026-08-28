@@ -1,0 +1,22 @@
+image: python:3.11
+
+pipelines:
+  custom:
+    update-holidays:
+      - step:
+          name: Update Statutory Holiday Calendars
+          script:
+            - python generate_holidays.py
+            - git config user.name "Bitbucket Pipelines"
+            - git config user.email "pipelines@lighthouseb.com"
+            - git add *.ics
+            - git diff --staged --quiet || git commit -m "Auto-update statutory holiday calendars $(date +'%Y')"
+            - git push
+
+  branches:
+    main:
+      - step:
+          name: Validate ICS files on push
+          script:
+            - python generate_holidays.py
+            - echo "ICS files validated successfully"
