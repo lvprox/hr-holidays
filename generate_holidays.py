@@ -1,7 +1,7 @@
 """
 Lighthouse B — Statutory Holiday ICS Generator
 Fetches statutory holidays from canada-holidays.ca API and generates
-province-specific ICS files for ON, BC, AB, QC, NL.
+province-specific ICS files for ON, BC, AB, QC, NL, plus a merged calendar.
 
 Run this script to regenerate ICS files. Set up as a scheduled task
 or GitHub Action to run automatically every January 1.
@@ -23,10 +23,32 @@ PROVINCES = {
     "NL": "Newfoundland & Labrador",
 }
 
-# Years to include (update this list annually or make it dynamic)
-YEARS = [2026, 2027]
+# Always generate current year + next year — no manual updates needed
+YEARS = [date.today().year, date.today().year + 1]
 
 OUTPUT_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Holidays to EXCLUDE per province.
+# canada-holidays.ca includes regional/civic NL holidays that are NOT in
+# Lighthouse B's statutory holiday registry (per Keriann Keith's registry, Aug 2026).
+# Boxing Day is ON-only per the registry.
+PROVINCE_EXCLUDE = {
+    "NL": {
+        "Saint Patrick's Day",
+        "Saint George's Day",
+        "Discovery Day",
+        "Orangemen's Day",
+        "Regatta Day",
+        "Boxing Day",
+    },
+}
+
+# Name aliases: normalize holiday names for the merged calendar so that
+# equivalent holidays in different provinces are grouped as one event.
+# e.g. NL calls Canada Day "Memorial Day" — same date, same meaning.
+NAME_ALIASES = {
+    "Memorial Day": "Canada Day",
+}
 
 
 def fetch_holidays(province: str, year: int) -> list:
@@ -41,6 +63,22 @@ def fetch_holidays(province: str, year: int) -> list:
         return []
 
 
+def normalize_apostrophes(text: str) -> str:
+    """Normalize curly/smart apostrophes to straight ones for reliable comparison."""
+    return text.replace("’", "'").replace("‘", "'")
+
+
+def filter_holidays(holidays: list, province_code: str) -> list:
+    """Remove holidays not in Lighthouse B's registry for this province."""
+    excluded = PROVINCE_EXCLUDE.get(province_code, set())
+    return [h for h in holidays if normalize_apostrophes(h.get("nameEn", "")) not in excluded]
+
+
+def normalize_name(name: str) -> str:
+    """Apply name aliases so equivalent holidays across provinces are grouped."""
+    return NAME_ALIASES.get(normalize_apostrophes(name), normalize_apostrophes(name))
+
+
 def format_date(date_str: str) -> str:
     """Convert YYYY-MM-DD to YYYYMMDD for ICS format."""
     return date_str.replace("-", "")
@@ -53,7 +91,7 @@ def next_day(date_str: str) -> str:
 
 
 def generate_ics(province_code: str, province_name: str, all_holidays: list) -> str:
-    """Generate ICS file content for a province."""
+    """Generate ICS file content for a single province."""
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -92,25 +130,29 @@ def generate_merged_ics(province_holidays: dict) -> str:
     - Holidays shared by all provinces: shown as-is (e.g. "Labour Day")
     - Holidays shared by some: shown with province codes (e.g. "Remembrance Day (BC, AB, NL)")
     - Holidays unique to one province: shown with province code (e.g. "BC Day (BC)")
+    Holidays with different names on the same date (e.g. Canada Day / Memorial Day)
+    are normalized via NAME_ALIASES and merged into one event.
     """
     all_codes = list(province_holidays.keys())
     total_provinces = len(all_codes)
 
-    # Build a map: (date, name) -> set of province codes
-    event_map = {}
-    event_ids = {}
+    # Build map: (date, normalized_name) -> {province_code: original_name, ...}
+    event_map = {}   # (date, name) -> set of province codes
+    event_ids = {}   # (date, name) -> holiday id (for UID)
+
     for code, holidays in province_holidays.items():
         for h in holidays:
             date_str = h.get("observedDate") or h.get("date")
-            name = h.get("nameEn", "Holiday")
+            raw_name = h.get("nameEn", "Holiday")
+            name = normalize_name(raw_name)
             key = (date_str, name)
             if key not in event_map:
                 event_map[key] = set()
                 event_ids[key] = h.get("id")
             event_map[key].add(code)
 
-    # Sort events by date
-    sorted_events = sorted(event_map.items(), key=lambda x: x[0][0])
+    # Sort events by date then name
+    sorted_events = sorted(event_map.items(), key=lambda x: (x[0][0], x[0][1]))
 
     lines = [
         "BEGIN:VCALENDAR",
@@ -130,7 +172,7 @@ def generate_merged_ics(province_holidays: dict) -> str:
 
         if len(codes) == total_provinces:
             summary = name
-            description = f"Statutory holiday observed in all Lighthouse B provinces."
+            description = "Statutory holiday observed in all Lighthouse B provinces."
         elif len(codes) == 1:
             summary = f"{name} ({codes_sorted[0]})"
             description = f"Statutory holiday for {PROVINCES[codes_sorted[0]]} employees only."
@@ -157,6 +199,7 @@ def generate_merged_ics(province_holidays: dict) -> str:
 def main():
     print("Lighthouse B — Statutory Holiday ICS Generator")
     print("=" * 50)
+    print(f"Generating holidays for years: {YEARS}")
 
     province_holidays = {}
 
@@ -166,8 +209,11 @@ def main():
 
         for year in YEARS:
             holidays = fetch_holidays(code, year)
-            print(f"  {year}: {len(holidays)} holidays fetched")
-            all_holidays.extend(holidays)
+            filtered = filter_holidays(holidays, code)
+            removed = len(holidays) - len(filtered)
+            print(f"  {year}: {len(filtered)} holidays kept"
+                  + (f" ({removed} excluded)" if removed else ""))
+            all_holidays.extend(filtered)
 
         if not all_holidays:
             print(f"  Skipping {code} — no data returned.")
@@ -177,10 +223,8 @@ def main():
 
         ics_content = generate_ics(code, name, all_holidays)
         filename = os.path.join(OUTPUT_DIR, f"{code}-StatutoryHolidays.ics")
-
         with open(filename, "wb") as f:
             f.write(ics_content.encode("utf-8"))
-
         print(f"  Saved: {filename}")
 
     # Generate merged calendar
