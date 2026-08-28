@@ -172,7 +172,7 @@ def generate_merged_ics(province_holidays: dict) -> str:
 
         if len(codes) == total_provinces:
             summary = name
-            description = "Statutory holiday observed in all Lighthouse B provinces."
+            description = "Statutory holiday observed across all provinces."
         elif len(codes) == 1:
             summary = f"{name} ({codes_sorted[0]})"
             description = f"Statutory holiday for {PROVINCES[codes_sorted[0]]} employees only."

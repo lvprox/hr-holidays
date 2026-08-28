@@ -12,7 +12,7 @@ UID:2026-01-01-MERGED-1@lighthouseb.com
 DTSTART;VALUE=DATE:20260101
 DTEND;VALUE=DATE:20260102
 SUMMARY:New Year's Day
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -28,7 +28,7 @@ UID:2026-04-03-MERGED-8@lighthouseb.com
 DTSTART;VALUE=DATE:20260403
 DTEND;VALUE=DATE:20260404
 SUMMARY:Good Friday
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -60,7 +60,7 @@ UID:2026-07-01-MERGED-16@lighthouseb.com
 DTSTART;VALUE=DATE:20260701
 DTEND;VALUE=DATE:20260702
 SUMMARY:Canada Day
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -76,7 +76,7 @@ UID:2026-09-07-MERGED-28@lighthouseb.com
 DTSTART;VALUE=DATE:20260907
 DTEND;VALUE=DATE:20260908
 SUMMARY:Labour Day
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -108,7 +108,7 @@ UID:2026-12-25-MERGED-34@lighthouseb.com
 DTSTART;VALUE=DATE:20261225
 DTEND;VALUE=DATE:20261226
 SUMMARY:Christmas Day
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -124,7 +124,7 @@ UID:2027-01-01-MERGED-1@lighthouseb.com
 DTSTART;VALUE=DATE:20270101
 DTEND;VALUE=DATE:20270102
 SUMMARY:New Year's Day
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -140,7 +140,7 @@ UID:2027-03-26-MERGED-8@lighthouseb.com
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Good Friday
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -172,7 +172,7 @@ UID:2027-07-01-MERGED-16@lighthouseb.com
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:Canada Day
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -188,7 +188,7 @@ UID:2027-09-06-MERGED-28@lighthouseb.com
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
 SUMMARY:Labour Day
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
@@ -220,7 +220,7 @@ UID:2027-12-27-MERGED-34@lighthouseb.com
 DTSTART;VALUE=DATE:20271227
 DTEND;VALUE=DATE:20271228
 SUMMARY:Christmas Day
-DESCRIPTION:Statutory holiday observed in all Lighthouse B provinces.
+DESCRIPTION:Statutory holiday observed across all provinces.
 X-MICROSOFT-CDO-ALLDAYEVENT:TRUE
 END:VEVENT
 BEGIN:VEVENT
